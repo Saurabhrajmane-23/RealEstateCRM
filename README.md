@@ -6,10 +6,6 @@ Built with **Next.js (App Router, Turbopack, TypeScript)**, **Tailwind CSS v4**,
 
 ---
 
-## Live Deployment & Repository
-
-- **Live Deployed Application**: [https://realestatee-crm.netlify.app](https://realestatee-crm.netlify.app)
-- **GitHub Repository**: [https://github.com/Arumuga-Raja-p/real_estate_crm](https://github.com/Arumuga-Raja-p/real_estate_crm)
 
 ---
 
@@ -254,7 +250,7 @@ erDiagram
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/Arumuga-Raja-p/real_estate_crm.git
+git clone https://github.com/Saurabhrajmane-23/RealEstateCRM
 cd real_estate_crm
 npm install
 ```
