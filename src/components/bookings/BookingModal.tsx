@@ -146,7 +146,7 @@ export function BookingModal({
     return [
       `${unit.unit_number} (${unit.type})`,
       locationLabel,
-      `$${unit.price.toLocaleString()}`,
+      `₹${unit.price.toLocaleString('en-IN')}`,
     ]
       .filter(Boolean)
       .join(' - ');
@@ -192,7 +192,7 @@ export function BookingModal({
               Select Customer / Lead
             </Label>
             <Select value={selectedLeadId} onValueChange={(val) => val && setSelectedLeadId(val)}>
-              <SelectTrigger className="w-full bg-muted/50">
+              <SelectTrigger size="lg" className="w-full bg-muted/50">
                 <span className="truncate text-left">
                   {currentLead ? getLeadLabel(currentLead) : 'Choose a lead...'}
                 </span>
@@ -207,7 +207,7 @@ export function BookingModal({
             </Select>
             {currentLead && (
               <div className="text-[11px] text-muted-foreground flex items-center justify-between px-1">
-                <span>Budget: ${currentLead.budget_min.toLocaleString()} - ${currentLead.budget_max.toLocaleString()}</span>
+                <span>Budget: ₹{currentLead.budget_min.toLocaleString('en-IN')} - ₹{currentLead.budget_max.toLocaleString('en-IN')}</span>
                 <span>Current Stage: <strong>{currentLead.stage}</strong></span>
               </div>
             )}
@@ -220,7 +220,7 @@ export function BookingModal({
               Select Available Unit
             </Label>
             <Select value={selectedUnitId} onValueChange={(val) => val && handleUnitChange(val)}>
-              <SelectTrigger className="w-full bg-muted/50">
+              <SelectTrigger size="lg" className="w-full bg-muted/50">
                 <span className="truncate text-left">
                   {currentUnit ? getUnitLabel(currentUnit) : 'Choose an available unit...'}
                 </span>
@@ -237,7 +237,7 @@ export function BookingModal({
               <div className="p-3 bg-muted/50 rounded-lg border border-border/80 text-xs space-y-1">
                 <div className="flex justify-between font-medium text-foreground">
                   <span>Unit Price:</span>
-                  <span className="text-sm font-bold text-indigo-600">${currentUnit.price.toLocaleString()}</span>
+                  <span className="text-sm font-bold text-emerald-600">₹{currentUnit.price.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground text-[11px]">
                   <span>Layout & Floor:</span>
@@ -250,7 +250,7 @@ export function BookingModal({
           {/* Token Amount */}
           <div className="space-y-1.5">
             <Label htmlFor="tokenAmount" className="text-xs font-semibold text-foreground">
-              Booking Token / Advance Amount ($)
+              Booking Token / Advance Amount (₹)
             </Label>
             <Input
               id="tokenAmount"
@@ -260,7 +260,7 @@ export function BookingModal({
               onChange={(e) => setBookingAmount(e.target.value)}
               placeholder="e.g. 25000"
               required
-              className="bg-muted/50"
+              className="h-10 bg-muted/50"
             />
           </div>
 
@@ -275,7 +275,7 @@ export function BookingModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Payment mode, receipt #, special terms..."
-              className="bg-muted/50"
+              className="h-10 bg-muted/50"
             />
           </div>
 
